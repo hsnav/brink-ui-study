@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brink — UI study replica</title>
+<meta name="description" content="Unofficial UI study replica for learning. Original: zerowing.in/brink">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0d0b09;--panel:#171310;--panel2:#1e1915;--ink:#f4eee3;--mut:#a79c8d;--line:rgba(244,238,227,.1);--org:#ff5a36;--teal:#2dd4bf;--amb:#f6b73c;--crm:#efe0bd;--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;background:url(grain.png);opacity:.5;pointer-events:none;z-index:60;mix-blend-mode:overlay}
+::selection{background:var(--teal);color:#06231f}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.eyebrow b{color:var(--teal);font-weight:500}
+h1,h2{letter-spacing:-.035em;line-height:1.02;font-weight:700}
+h1{font-size:clamp(3rem,8.4vw,7.2rem)}
+h2{font-size:clamp(2.4rem,5.6vw,4.6rem)}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+section{padding:clamp(90px,13vw,170px) 0;position:relative}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+/* nav */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:34px;padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(23,19,16,.72);backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);width:min(860px,94vw);justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.mark{width:34px;height:24px;border-radius:8px;position:relative;background:#241d17;border:1px solid rgba(255,255,255,.14)}
+.mark i{position:absolute;border-radius:99px}
+.mark i:nth-child(1){right:2px;top:4px;bottom:4px;width:3px;background:var(--org)}
+.mark i:nth-child(2){left:2px;top:4px;bottom:4px;width:3px;background:var(--teal)}
+.mark i:nth-child(3){top:2px;left:6px;right:6px;height:3px;background:var(--amb)}
+.mark i:nth-child(4){bottom:2px;left:6px;right:6px;height:3px;background:var(--crm)}
+.links{display:flex;gap:28px;color:var(--mut);font-size:14px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;transition:transform .35s var(--ease),background .3s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:#171310}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn.small{padding:9px 18px;font-size:14px}
+/* hero */
+.hero{padding:190px 0 40px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-10% -20% auto;height:760px;background:radial-gradient(560px 380px at 22% 30%,rgba(45,212,191,.13),transparent 65%),radial-gradient(620px 420px at 80% 22%,rgba(255,90,54,.12),transparent 65%),radial-gradient(500px 340px at 55% 0%,rgba(246,183,60,.08),transparent 65%);pointer-events:none}
+.hero .eyebrow{margin-bottom:30px}
+.hero h1{max-width:11ch;margin:0 auto}
+.hero .sub{color:var(--mut);font-size:clamp(1.05rem,2vw,1.3rem);max-width:52ch;margin:34px auto 0}
+.cta{display:flex;gap:14px;justify-content:center;margin-top:42px;flex-wrap:wrap}
+.hero .fine{margin-top:20px;color:var(--mut);font-size:13px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
+/* trackpad */
+.stage{padding:70px 0 30px}
+.pad{position:relative;width:min(1060px,94vw);margin:0 auto;aspect-ratio:16/10.4;border-radius:44px;background:linear-gradient(160deg,#221b15,#14100d 60%);border:1px solid rgba(255,255,255,.09);box-shadow:0 60px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;touch-action:none;user-select:none}
+.pad::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 50% 0%,rgba(246,183,60,.07),transparent 60%),radial-gradient(600px 500px at 100% 60%,rgba(255,90,54,.06),transparent 60%),radial-gradient(600px 500px at 0% 60%,rgba(45,212,191,.06),transparent 60%)}
+.edge{position:absolute;z-index:5;cursor:grab}
+.edge:active{cursor:grabbing}
+.edge .fill{position:absolute;border-radius:99px;transition:none}
+.e-right{right:0;top:0;bottom:0;width:34px}.e-right .fill{right:12px;bottom:26px;width:5px;background:var(--org);box-shadow:0 0 18px rgba(255,90,54,.8)}
+.e-left{left:0;top:0;bottom:0;width:34px}.e-left .fill{left:12px;bottom:26px;width:5px;background:var(--teal);box-shadow:0 0 18px rgba(45,212,191,.8)}
+.e-top{top:0;left:0;right:0;height:34px}.e-top .fill{top:12px;left:26px;height:5px;background:var(--amb);box-shadow:0 0 18px rgba(246,183,60,.8)}
+.e-bottom{bottom:0;left:0;right:0;height:34px}.e-bottom .fill{bottom:12px;left:26px;height:5px;background:var(--crm);box-shadow:0 0 16px rgba(239,224,189,.7)}
+.track{position:absolute;border-radius:99px;background:rgba(255,255,255,.07);z-index:4}
+.t-right{right:12px;top:26px;bottom:26px;width:5px}.t-left{left:12px;top:26px;bottom:26px;width:5px}
+.t-top{top:12px;left:26px;right:26px;height:5px}.t-bottom{bottom:12px;left:26px;right:26px;height:5px}
+.corner{position:absolute;width:74px;height:74px;z-index:6;border-radius:20px}
+.corner:hover{background:rgba(255,255,255,.04)}
+.c-tl{top:0;left:0}.c-tr{top:0;right:0}.c-bl{bottom:0;left:0}.c-br{bottom:0;right:0}
+.hud{position:absolute;z-index:7;display:flex;align-items:center;gap:10px;padding:9px 15px;border-radius:999px;background:rgba(13,11,9,.66);border:1px solid var(--line);backdrop-filter:blur(12px);font-size:13px;color:var(--mut);transition:transform .4s var(--ease),border-color .3s}
+.hud b{color:var(--ink);font-variant-numeric:tabular-nums}
+.hud .dot{width:8px;height:8px;border-radius:50%}
+.hud.active{transform:scale(1.07);border-color:rgba(255,255,255,.3)}
+.h-top{top:44px;left:50%;transform:translateX(-50%)}.h-top.active{transform:translateX(-50%) scale(1.07)}
+.h-left{left:44px;top:50%;transform:translateY(-50%)}.h-left.active{transform:translateY(-50%) scale(1.07)}
+.h-right{right:44px;top:50%;transform:translateY(-50%)}.h-right.active{transform:translateY(-50%) scale(1.07)}
+.h-bottom{bottom:44px;left:50%;transform:translateX(-50%)}.h-bottom.active{transform:translateX(-50%) scale(1.07)}
+.pad .hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;z-index:3}
+.pad .hint p{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,238,227,.4)}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:8;padding:10px 18px;border-radius:999px;background:rgba(244,238,227,.94);color:#171310;font-size:13px;font-weight:600;opacity:0;transition:.45s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<nav><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i><i></i></span>Brink</a>
+<div class="links"><a href="#edges">Edges</a><a href="#whole">Trackpad</a><a href="#feel">Feel</a><a href="#faq">FAQ</a></div>
+<a class="btn primary small" href="https://zerowing.in/brink/" target="_blank" rel="noopener">Download</a></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<p class="eyebrow reveal"><b>●</b>&nbsp; A free menu bar app for macOS</p>
+<h1 class="reveal">Your trackpad has <span class="serif">edges.</span></h1>
+<p class="sub reveal">Slide them for volume, brightness and key light. Swipe the bottom to skip a track.</p>
+<div class="cta reveal"><a class="btn primary" href="https://zerowing.in/brink/" target="_blank" rel="noopener">Download for Mac</a><a class="btn ghost" href="#edges">See how it works</a></div>
+<p class="fine reveal">Free · macOS 13 or later · Universal</p>
+</div></header>
+
+<div class="stage"><div class="pad" id="pad" aria-label="Interactive trackpad demo. Drag an edge.">
+<div class="track t-right"></div><div class="track t-left"></div><div class="track t-top"></div><div class="track t-bottom"></div>
+<div class="edge e-right" data-k="volume"><div class="fill"></div></div>
+<div class="edge e-left" data-k="brightness"><div class="fill"></div></div>
+<div class="edge e-top" data-k="keylight"><div class="fill"></div></div>
+<div class="edge e-bottom" data-k="media"><div class="fill"></div></div>
+<div class="corner c-tl" data-c="Mission Control"></div><div class="corner c-tr" data-c="Mute"></div>
+<div class="corner c-bl" data-c="Play / Pause"></div><div class="corner c-br" data-c="Lock screen"></div>
+<div class="hint"><p>Drag an edge to try it<br><br>Double-tap a corner</p></div>
+<div class="hud h-top" data-h="keylight"><span class="dot" style="background:var(--amb)"></span>Top edge · Key light <b>40</b></div>
+<div class="hud h-left" data-h="brightness"><span class="dot" style="background:var(--teal)"></span>Left edge · Brightness <b>62</b></div>
+<div class="hud h-right" data-h="volume"><span class="dot" style="background:var(--org)"></span>Right edge · Volume <b>48</b></div>
+<div class="hud h-bottom" data-h="media"><span class="dot" style="background:var(--crm)"></span>Bottom edge · Skip tracks <b>Track 03 · Night Drive</b></div>
+<div class="toast" id="toast"></div>
+</div></div>
+<style>
+/* sequence */
+.seq{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.seq .sticky{position:sticky;top:120px}
+.mini{position:relative;aspect-ratio:16/11;border-radius:34px;background:linear-gradient(160deg,#221b15,#14100d);border:1px solid rgba(255,255,255,.09);box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
+.mini i{position:absolute;border-radius:99px;opacity:.18;transition:opacity .5s,box-shadow .5s}
+.mini .m-r{right:14px;top:24px;bottom:24px;width:6px;background:var(--org)}
+.mini .m-l{left:14px;top:24px;bottom:24px;width:6px;background:var(--teal)}
+.mini .m-t{top:14px;left:24px;right:24px;height:6px;background:var(--amb)}
+.mini .m-b{bottom:14px;left:24px;right:24px;height:6px;background:var(--crm)}
+.mini[data-on="0"] .m-r,.mini[data-on="1"] .m-l,.mini[data-on="2"] .m-t,.mini[data-on="3"] .m-b{opacity:1;box-shadow:0 0 26px currentColor}
+.mini .cap{position:absolute;inset:0;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.32;transition:opacity .6s}
+.step.on{opacity:1}
+.step .num{font-family:"JetBrains Mono",monospace;color:var(--mut);letter-spacing:.25em;font-size:12px}
+.step h3{font-size:clamp(2.2rem,4.4vw,3.6rem);letter-spacing:-.03em;margin:14px 0 6px}
+.step .where{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.step p{color:var(--mut);font-size:1.12rem;max-width:44ch;margin-top:16px}
+/* bento */
+.head{max-width:820px;margin-bottom:60px}
+.head h2{margin:22px 0 20px}.head p{color:var(--mut);font-size:1.15rem;max-width:56ch}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cell{border:1px solid var(--line);border-radius:28px;background:linear-gradient(165deg,var(--panel2),var(--panel));padding:30px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;transition:transform .45s var(--ease),border-color .3s}
+.cell:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+.cell .lab{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.cell .big{font-size:2.6rem;font-weight:700;letter-spacing:-.03em}
+.cell p{color:var(--mut);font-size:.98rem}
+.span2{grid-column:span 2}.span2r{grid-row:span 2}
+.bars{display:flex;gap:5px;align-items:flex-end;height:64px}
+.bars i{flex:1;border-radius:4px;background:rgba(255,255,255,.14)}
+.bars i.on{background:var(--org)}
+.eq{display:flex;gap:6px;align-items:center;height:70px}
+.eq i{flex:1;border-radius:99px;background:var(--crm);animation:eq 1.6s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.sun{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,#bff5ec,var(--teal) 60%,transparent 72%);filter:blur(1px)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.keys i{height:34px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.06)}
+.keys i.lit{background:rgba(246,183,60,.35);box-shadow:0 0 16px rgba(246,183,60,.35)}
+.corners{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.corners span{border:1px dashed rgba(255,255,255,.18);border-radius:16px;padding:14px;font-size:.88rem;color:var(--mut)}
+/* feel */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1fr 1.2fr;gap:30px;padding:34px 6px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .3s,padding-left .35s var(--ease)}
+.row:hover{background:rgba(255,255,255,.025);padding-left:16px}
+.row .n{font-family:"JetBrains Mono",monospace;color:var(--mut);font-size:12px;letter-spacing:.2em}
+.row h3{font-size:1.55rem;letter-spacing:-.02em}
+.row p{color:var(--mut)}
+.marquee{overflow:hidden;overflow:clip;contain:paint;margin-top:56px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{display:flex;gap:14px;width:max-content;animation:mq 26s linear infinite}
+.marquee:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pill{white-space:nowrap;padding:13px 24px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:rgba(255,255,255,.02)}
+.pill b{color:var(--ink);font-weight:600}
+/* download */
+.band{text-align:center;border:1px solid var(--line);border-radius:44px;padding:clamp(60px,9vw,110px) 30px;background:radial-gradient(700px 360px at 50% 0%,rgba(45,212,191,.12),transparent 65%),linear-gradient(170deg,var(--panel2),var(--panel));overflow:hidden}
+.band h2{max-width:16ch;margin:0 auto 36px}
+.band .fine{margin-top:22px;color:var(--mut);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}
+/* changelog + faq */
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:70px;align-items:start}
+.cl{border-top:1px solid var(--line)}
+.cl div{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line);color:var(--mut)}
+.cl b{font-family:"JetBrains Mono",monospace;color:var(--ink);font-size:12px;letter-spacing:.2em;padding-top:4px}
+.faq{border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;background:none;border:0;color:var(--ink);font:inherit;font-size:1.22rem;font-weight:600;letter-spacing:-.015em;text-align:left;padding:26px 44px 26px 4px;cursor:pointer;position:relative}
+.qa button::after{content:"+";position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-weight:400;transition:.4s var(--ease)}
+.qa.open button::after{transform:translateY(-50%) rotate(45deg);background:var(--teal);color:#06231f;border-color:transparent}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
+.qa .a p{color:var(--mut);padding:0 44px 28px 4px;max-width:62ch}
+/* index */
+.idx{border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:56px 150px 1fr auto;gap:28px;align-items:center;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .3s,padding-left .35s var(--ease)}
+.proj:hover{background:rgba(255,255,255,.025);padding-left:16px}
+.proj .n{font-family:"JetBrains Mono",monospace;color:var(--mut);font-size:12px}
+.thumb{height:88px;border-radius:18px;border:1px solid rgba(255,255,255,.1)}
+.proj h3{font-size:1.5rem;letter-spacing:-.02em}
+.proj .tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+.proj p{color:var(--mut);font-size:.96rem;max-width:52ch}
+.proj .arr{font-size:1.5rem;color:var(--mut);transition:.35s var(--ease)}
+.proj:hover .arr{color:var(--ink);transform:translate(4px,-4px)}
+/* footer */
+footer{padding:40px 0 0;overflow:hidden}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:13px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;padding:26px 0;border-top:1px solid var(--line)}
+.wordmark{font-size:clamp(7rem,24vw,22rem);font-weight:800;letter-spacing:-.05em;line-height:.78;text-align:center;transform:translateY(.16em);background:linear-gradient(180deg,#f4eee3,rgba(244,238,227,.12));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+@media(max-width:820px){
+ .links{display:none}
+ .seq,.two{grid-template-columns:1fr;gap:40px}
+ .seq .sticky{top:96px}.step{min-height:44vh}
+ .bento{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}
+ .row{grid-template-columns:44px 1fr}.row p{grid-column:2}
+ .proj{grid-template-columns:34px 1fr auto}.thumb{display:none}
+ .hud{font-size:11px;padding:7px 11px}
+ .h-left{left:20px}.h-right{right:20px}.h-top{top:26px}.h-bottom{bottom:26px;max-width:88vw}
+ .pad{border-radius:30px;aspect-ratio:4/4.6}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+
+<section id="edges"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Four edges, four controls</p>
+<h2>One finger, <span class="serif">four</span> dials.</h2></div>
+<div class="seq">
+<div class="sticky"><div class="mini" id="mini" data-on="0"><i class="m-r"></i><i class="m-l"></i><i class="m-t"></i><i class="m-b"></i><div class="cap" id="miniCap">Right edge · Volume</div></div></div>
+<div>
+<article class="step on"><span class="num">01</span><h3>Volume</h3><p class="where" style="color:var(--org)">Right edge · slide</p><p>Push upward and the sound rises with your finger, shown in the same sixteen steps the volume keys use.</p></article>
+<article class="step"><span class="num">02</span><h3>Brightness</h3><p class="where" style="color:var(--teal)">Left edge · slide</p><p>The display follows your fingertip, with the familiar sun from the brightness keys watching over it.</p></article>
+<article class="step"><span class="num">03</span><h3>Key light</h3><p class="where" style="color:var(--amb)">Top edge · slide sideways</p><p>Drift left to dim the keyboard backlight, right to bring the glow back up.</p></article>
+<article class="step"><span class="num">04</span><h3>Media</h3><p class="where" style="color:var(--crm)">Bottom edge · swipe / Corners · double-tap</p><p>A swipe along the bottom skips the track. Double-tap a corner to mute, play or pause, or give each corner a job of its own.</p></article>
+</div></div></div></section>
+
+<section id="whole"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">The whole trackpad</p>
+<h2>Every edge a control. Every corner a <span class="serif">shortcut.</span></h2>
+<p>Edges handle brightness, volume, keyboard light and music. Corners take a double-tap and run one of eleven actions you choose.</p></div>
+<div class="bento">
+<div class="cell span2 reveal"><span class="lab">Right edge · Volume</span><div class="bars" id="bars"></div><p>Sixteen steps, the same display your keys already show.</p></div>
+<div class="cell reveal"><span class="lab">Left edge · Brightness</span><div class="sun"></div><p>The screen follows your finger.</p></div>
+<div class="cell reveal"><span class="lab">Top edge · Key light</span><div class="keys" id="keys"></div><p>Sideways for keyboard glow.</p></div>
+<div class="cell reveal"><span class="lab">Bottom edge · Skip tracks</span><div class="eq"><i style="height:40%"></i><i style="height:75%;animation-delay:.15s"></i><i style="height:55%;animation-delay:.3s"></i><i style="height:90%;animation-delay:.45s"></i><i style="height:62%;animation-delay:.6s"></i><i style="height:80%;animation-delay:.75s"></i></div><p><b style="color:var(--ink)">Track 03 · Night Drive</b></p></div>
+<div class="cell span2 reveal"><span class="lab">Corners · Double-tap</span><div class="corners"><span>Top-left<br><b style="color:var(--ink)">Mission Control</b></span><span>Top-right<br><b style="color:var(--ink)">Mute</b></span><span>Bottom-left<br><b style="color:var(--ink)">Play / Pause</b></span><span>Bottom-right<br><b style="color:var(--ink)">Lock screen</b></span></div><p>Eleven possible actions, four corners, your pick.</p></div>
+<div class="cell reveal"><span class="lab">Price</span><div class="big">Free</div><p>Every feature included. Nothing locked away.</p></div>
+</div></div></section>
+
+<section id="feel"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">How it feels</p>
+<h2>The small things your <span class="serif">hands</span> notice.</h2></div>
+<div class="rows">
+<div class="row reveal"><span class="n">01</span><h3>Haptic ticks</h3><p>Each step answers with a small tap under your finger — off, light, medium or strong.</p></div>
+<div class="row reveal"><span class="n">02</span><h3>Fine Control</h3><p>Hold ⇧⌥ while sliding and every step divides into four. Make it the default with Precise Sliding.</p></div>
+<div class="row reveal"><span class="n">03</span><h3>Pointer stays put</h3><p>While an edge slides, the cursor waits exactly where you left it.</p></div>
+<div class="row reveal"><span class="n">04</span><h3>Active Area</h3><p>Start a slide anywhere along the edge, or only in its bottom three-quarters, half or quarter.</p></div>
+<div class="row reveal"><span class="n">05</span><h3>Swap Sides</h3><p>Prefer brightness on the right and volume on the left? Swap them to suit your hands.</p></div>
+<div class="row reveal"><span class="n">06</span><h3>Require Fn or ⌥</h3><p>Slides only count while a key is held, so a resting thumb changes nothing.</p></div>
+</div>
+<div class="marquee"><div class="mq" id="mq"></div></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap"><div class="band reveal">
+<p class="eyebrow" style="margin-bottom:26px">Download</p>
+<h2>Every feature. No account, no trial, <span class="serif">nothing</span> to unlock.</h2>
+<a class="btn primary" href="https://zerowing.in/brink/" target="_blank" rel="noopener">Download for Mac</a>
+<p class="fine">macOS 13 or later · Universal · Signed and notarized by Apple</p>
+</div></div></section>
+
+<section style="padding-top:40px"><div class="wrap"><div class="two">
+<div class="reveal"><p class="eyebrow">Changelog</p>
+<h2 style="font-size:clamp(2.6rem,5vw,4rem);margin:20px 0 8px">1.0</h2>
+<p style="color:var(--mut)">November 2026</p></div>
+<div class="cl reveal">
+<div><b>01</b><p>Volume lives on the right edge, brightness on the left, both with the native macOS display.</p></div>
+<div><b>02</b><p>Keyboard light along the top; a bottom swipe skips tracks.</p></div>
+<div><b>03</b><p>Corner double-taps for mute, Mission Control, lock screen and more, plus optional play/pause.</p></div>
+<div><b>04</b><p>Haptic ticks, Fine Control and Precise Sliding arrive together.</p></div>
+<div><b>05</b><p>Pointer hold, Active Area, Swap Sides and Require Fn or ⌥.</p></div>
+<div><b>06</b><p>Magic Mouse support, light and dark themes, Open at Login and self-installing updates.</p></div>
+</div></div></div></section>
+
+<section id="faq" style="padding-top:40px"><div class="wrap"><div class="two">
+<div class="reveal"><p class="eyebrow">FAQ</p><h2 style="margin-top:20px">Questions,<br><span class="serif">answered.</span></h2></div>
+<div class="faq reveal" id="faqList"></div>
+</div></div></section>
+
+<section style="padding-top:40px"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Index</p><h2>More from <span class="serif">Zerowing</span></h2></div>
+<div class="idx" id="idx"></div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="legal"><span>© 2026 Zerowing Studios</span><span>Unofficial UI study replica for learning — original: <a href="https://zerowing.in/brink/" target="_blank" rel="noopener" style="color:var(--teal)">zerowing.in/brink</a></span><span>macOS 13+</span></div>
+<div class="wordmark">Brink</div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+$$('.reveal').forEach(el=>io.observe(el));
+/* trackpad drag */
+const pad=$('#pad'),toast=$('#toast');
+const state={volume:48,brightness:62,keylight:40,media:2};
+const tracks=['Track 01 · Slow Orbit','Track 02 · Paper Moon','Track 03 · Night Drive','Track 04 · Glass Coast','Track 05 · Ember Line'];
+function paint(){
+ const r=pad.getBoundingClientRect(),h=r.height-52,w=r.width-52;
+ const set=(k,vert,val)=>{const f=pad.querySelector(`.e-${k} .fill`);if(vert)f.style.height=(val/100*h)+'px';else f.style.width=(val/100*w)+'px'};
+ set('right',1,state.volume);set('left',1,state.brightness);set('top',0,state.keylight);set('bottom',0,(state.media)/(tracks.length-1)*100);
+ pad.querySelector('[data-h=volume] b').textContent=Math.round(state.volume);
+ pad.querySelector('[data-h=brightness] b').textContent=Math.round(state.brightness);
+ pad.querySelector('[data-h=keylight] b').textContent=Math.round(state.keylight);
+ pad.querySelector('[data-h=media] b').textContent=tracks[state.media];
+}
+let toastT;function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),1600)}
+$$('.edge').forEach(edge=>{
+ const k=edge.dataset.k;let start=null;
+ edge.addEventListener('pointerdown',e=>{edge.setPointerCapture(e.pointerId);start={x:e.clientX,y:e.clientY,v:state[k],t:state.media};
+  pad.querySelector(`[data-h=${k}]`).classList.add('active');e.preventDefault()});
+ edge.addEventListener('pointermove',e=>{if(!start)return;const r=pad.getBoundingClientRect();
+  if(k==='volume'||k==='brightness')state[k]=Math.min(100,Math.max(0,start.v+(start.y-e.clientY)/r.height*130));
+  else if(k==='keylight')state[k]=Math.min(100,Math.max(0,start.v+(e.clientX-start.x)/r.width*130));
+  else{const d=Math.round((e.clientX-start.x)/90);const nt=Math.min(tracks.length-1,Math.max(0,start.t+d));
+   if(nt!==state.media){state.media=nt;say(tracks[nt])}}
+  paint()});
+ const end=()=>{start=null;pad.querySelector(`[data-h=${k}]`).classList.remove('active')};
+ edge.addEventListener('pointerup',end);edge.addEventListener('pointercancel',end);
+});
+$$('.corner').forEach(c=>c.addEventListener('dblclick',()=>say(c.dataset.c)));
+addEventListener('resize',paint);paint();
+/* sequence */
+const caps=['Right edge · Volume','Left edge · Brightness','Top edge · Key light','Bottom edge · Media'];
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=$$('.step').indexOf(e.target);
+ $$('.step').forEach((s,j)=>s.classList.toggle('on',j===i));$('#mini').dataset.on=i;$('#miniCap').textContent=caps[i]}}),{rootMargin:'-42% 0px -42% 0px'});
+$$('.step').forEach(s=>sio.observe(s));
+/* bento bits */
+$('#bars').innerHTML=Array.from({length:16},(_,i)=>`<i class="${i<8?'on':''}" style="height:${22+i*4.6}%"></i>`).join('');
+$('#keys').innerHTML=Array.from({length:24},(_,i)=>`<i class="${i%5===0?'lit':''}"></i>`).join('');
+/* marquee */
+const pills=['Magic Mouse support','Light & Dark','Liquid-glass panel','Open at Login','Updates install themselves'];
+$('#mq').innerHTML=[...pills,...pills].map(p=>`<span class="pill"><b>Also</b>&nbsp; ${p}</span>`).join('');
+/* faq */
+const faqs=[
+['Why does Brink need Accessibility access?','It sends the same media keys your keyboard sends and holds the pointer still while you slide — macOS gates both behind Accessibility. Nothing ever leaves your Mac.'],
+['Does it work with external trackpads?','Yes — any multitouch trackpad, built in or external. There is a Magic Mouse mode too, listening along the sides of the mouse.'],
+['Will it interfere with normal gestures?','Only a slide that begins inside the thin edge strip counts. Taps, clicks and scrolling behave as always. If you still catch it by accident, narrow the strip, shrink the Active Area or require Fn or ⌥.'],
+['Is it really free?','Completely — every feature, no account, no trial. Install it once and it keeps itself updated from then on.'],
+['Which Macs are supported?','Any Mac running macOS 13 Ventura or later. The app is universal for Apple silicon and Intel, signed and notarized.'],
+['How is Brink built?','In Rust on Tauri by Zerowing Studios, which keeps it small and light. Builds are published on GitHub.']];
+$('#faqList').innerHTML=faqs.map(([q,a],i)=>`<div class="qa${i===0?' open':''}"><button aria-expanded="${i===0}">${q}</button><div class="a"><p>${a}</p></div></div>`).join('');
+$$('.qa').forEach(qa=>{const a=qa.querySelector('.a'),b=qa.querySelector('button');
+ const sync=()=>a.style.maxHeight=qa.classList.contains('open')?a.scrollHeight+'px':'0';sync();
+ b.onclick=()=>{const was=qa.classList.contains('open');$$('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false');x.querySelector('.a').style.maxHeight='0'});
+  if(!was){qa.classList.add('open');b.setAttribute('aria-expanded','true');sync()}}});
+/* index */
+const proj=[
+['01','SamsariQ','Mac app','Meetings transcribed and summarized entirely on your Mac. No cloud.','https://samsariq.com','linear-gradient(140deg,#123b3a,#2dd4bf)'],
+['02','Liquid Glass','Open source','A web component for real, ray-traced liquid glass. One script tag, any website.','https://zerowing.in','linear-gradient(140deg,#2b3a67,#9fd8ff)'],
+['03','made by zerowing','Interactive','A tribute to a famous music film: power the rig, watch the tank perform, make a mix.','https://zerowing.in','linear-gradient(140deg,#4a1f3d,#ff5a36)'],
+['04','Street Games','Browser games','Seven street sports from around the world as tiny clay worlds, free in your browser.','https://zerowing.in','linear-gradient(140deg,#5a3a12,#f6b73c)'],
+['05','Igloo, in 8 prompts','Prompts','An award-winning three.js site rebuilt with AI, prompts shown beside the live result.','https://zerowing.in','linear-gradient(140deg,#173a4d,#efe0bd)']];
+$('#idx').innerHTML=proj.map(([n,t,tag,d,href,g])=>`<a class="proj reveal" href="${href}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="thumb" style="background:${g}"></span><span><span class="tag">${tag}</span><h3>${t}</h3><p>${d}</p></span><span class="arr">↗</span></a>`).join('');
+$$('#idx .reveal').forEach(el=>io.observe(el));
+/* test hook */
+if(location.search.includes('test=1')){addEventListener('load',()=>setTimeout(()=>{document.body.dataset.test=JSON.stringify(window.__test())},400));window.__test=()=>{const before=state.volume;
+ const e=pad.querySelector('.e-right'),r=e.getBoundingClientRect();
+ const opts={pointerId:1,bubbles:true,clientX:r.left+10,clientY:r.bottom-40};
+ e.dispatchEvent(new PointerEvent('pointerdown',opts));
+ e.dispatchEvent(new PointerEvent('pointermove',{...opts,clientY:r.bottom-220}));
+ e.dispatchEvent(new PointerEvent('pointerup',opts));
+ return{volumeBefore:before,volumeAfter:state.volume,dragWorks:state.volume>before,
+  hOverflow:(()=>{scrollTo(9999,scrollY);const x=scrollX;scrollTo(0,scrollY);return x>0})(),sw:document.documentElement.scrollWidth,iw:innerWidth,
+  wide:[...document.querySelectorAll('*')].filter(e=>!e.closest('.marquee')&&e.getBoundingClientRect().right>innerWidth+1).slice(0,6).map(e=>e.tagName+'.'+e.className+'@'+Math.round(e.getBoundingClientRect().right)),
+  sections:$$('section').length,faq:$$('.qa').length,proj:$$('.proj').length}}}
+</script></body></html>
